@@ -73,6 +73,7 @@ import io.motohub.android.feature.about.MOTO_HUB_DISCORD_URL
 import io.motohub.android.feature.about.MOTO_HUB_GITHUB_URL
 import io.motohub.android.feature.garage.GarageTabContent
 import io.motohub.android.feature.garage.MotorcycleDetailsScreen
+import io.motohub.android.feature.garage.RepairLibraryScreen
 import io.motohub.android.feature.garage.TBoxCapabilityScreen
 import io.motohub.android.feature.home.HubHomeScreen
 import io.motohub.android.feature.home.HubViewModel
@@ -238,6 +239,7 @@ class MainActivity : ComponentActivity() {
                 var showNetworkDiagnostics by rememberSaveable { mutableStateOf(false) }
                 var showApplicationLogs by rememberSaveable { mutableStateOf(false) }
                 var showAbout by rememberSaveable { mutableStateOf(false) }
+                var showRepairLibrary by rememberSaveable { mutableStateOf(false) }
                 var showAndroidAutoHelp by rememberSaveable { mutableStateOf(false) }
                 val launchedPhoneOnlyAa =
                     intent?.getBooleanExtra(IpcBridgeContract.EXTRA_START_PHONE_ONLY_ANDROID_AUTO, false) == true
@@ -948,6 +950,13 @@ class MainActivity : ComponentActivity() {
                             }
                         }
                     )
+                } else if (showRepairLibrary) {
+                    RepairLibraryScreen(
+                        onBack = {
+                            showRepairLibrary = false
+                            selectedTab = HubTab.GARAGE
+                        }
+                    )
                 } else if (capabilityProfileId != null) {
                     val profile = state.motorcycles.firstOrNull { it.id == capabilityProfileId }
                     if (profile == null) {
@@ -1282,6 +1291,10 @@ class MainActivity : ComponentActivity() {
                                         )
                                        editorProfileId = profileId
                                     }
+                                },
+                                onOpenRepairLibrary = {
+                                    ProjectionEventLog.record("UI", "DS900X repair library opened.")
+                                    showRepairLibrary = true
                                 }
                             )
                         },

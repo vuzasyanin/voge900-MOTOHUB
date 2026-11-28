@@ -10,6 +10,8 @@ local.properties
 *.hprof
 *.zip
 /artifacts/
+apps/android/app/github/release/
+apps/android/app/rustore/release/
 /tooling/private/
 /archive/cfmoto-cloud-client-poc/
 apps/android/app/src/main/res/raw/aa_cert

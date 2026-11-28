@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'">
+  <title>Ремонт DS900X</title>
+  <link rel="stylesheet" href="repair.css">
+</head>
+<body>
+  <header class="top"><a id="kb-back" href="motohub://garage">← Гараж</a><a href="#home" class="brand">DS900X <span>РЕМОНТ</span></a><span class="offline">ОФЛАЙН</span></header>
+  <div class="shell">
+    <form id="search-form" role="search"><label class="sr" for="search">Поиск деталей и руководств</label><input id="search" type="search" placeholder="Деталь, артикул или работа…" autocomplete="off"><button type="submit" aria-label="Найти">Найти</button></form>
+    <nav class="tabs" aria-label="Разделы ремонта"><a href="#home">Обзор</a><a href="#group/frame">Мотоцикл</a><a href="#group/engine">Двигатель</a><a href="#manuals">Руководства</a></nav>
+    <main id="content"></main>
+    <footer><a href="#sources">Источники и версия материалов</a></footer>
+  </div>
+  <script src="data.js"></script><script src="repair.js"></script>
+</body>
+</html>

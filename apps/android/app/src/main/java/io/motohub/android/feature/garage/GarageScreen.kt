@@ -52,6 +52,7 @@ fun GarageTabContent(
     onAddMotorcycleManually: () -> Unit,
     onSelectMotorcycle: (String) -> Unit,
     onOpenDetails: (String) -> Unit,
+    onOpenRepairLibrary: () -> Unit,
     onOpenDefaultSettings: () -> Unit = {}
 ) {
     val active = profiles.firstOrNull { it.id == activeProfileId }
@@ -121,6 +122,16 @@ fun GarageTabContent(
                 )
             }
         }
+
+        MonoLabel("DS900X · ОФЛАЙН")
+        HeroTile(
+            title = "Ремонт DS900X",
+            subtitle = "45 схем, 951 артикул и сервисные руководства",
+            icon = "Manual",
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.fillMaxWidth(),
+            onClick = onOpenRepairLibrary
+        )
 
         if (BuildConfig.IS_PRO) {
             MonoLabel(motoHubText("NO MOTORCYCLE? NO PROBLEM"))

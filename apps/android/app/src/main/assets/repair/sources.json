@@ -1,0 +1,12 @@
+{
+  "counts": {
+    "diagrams": 45,
+    "parts": 951,
+    "pages": 201
+  },
+  "sha256": {
+    "partlist.ru.xlsx": "2b864f4f4c8e4a24283a39d4417d03363b758b2b7454b6c2fea660a9f5f067d1",
+    "ds900x.ru.pdf": "557a9785b5cb68d99aeb3269002d42571868b109a2da82179e35deb55582a18b",
+    "kel900.ru.pdf": "08d87e126a2b8e9f241fc7ba625045255bcc3a63c56ff0c3e3292694c954d3bc"
+  }
+}
